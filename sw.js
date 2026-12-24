@@ -1,40 +1,11 @@
 // Работа без сети: сначала пробуем сеть, при обрыве берём сохранённую копию.
-const CACHE = 'track-v1';
-const FILES = [
-  './',
-  'manifest.webmanifest',
-  'img/favicon.png',
-  'img/icon-192.png',
-  'img/icon-512.png',
-  'img/jar.webp',
-  'img/lid-berry.webp',
-  'img/lid-clay.webp',
-  'img/lid-fog.webp',
-  'img/lid-forest.webp',
-  'img/lid-garden.webp',
-  'img/lid-nature.webp',
-  'img/lid-olive.webp',
-  'img/lid-powder.webp',
-  'img/lid-provence.webp',
-  'img/lid-sea.webp',
-  'img/lid-system.webp',
-  'img/stars-berry.webp',
-  'img/stars-clay.webp',
-  'img/stars-fog.webp',
-  'img/stars-forest.webp',
-  'img/stars-garden.webp',
-  'img/stars-nature.webp',
-  'img/stars-olive.webp',
-  'img/stars-powder.webp',
-  'img/stars-provence.webp',
-  'img/stars-sea.webp',
-  'img/stars-soft.webp',
-  'img/stars-system.webp',
-  'img/touch-icon.png',
-];
+const CACHE = 'track-v3';
+const FILES = ['./', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE)
+    .then(c => Promise.all(FILES.map(f => c.add(f).catch(() => {}))))
+    .then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
@@ -44,7 +15,7 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || !e.request.url.startsWith('http')) return;
   e.respondWith(
     fetch(e.request).then(res => {
       if (res.ok || res.type === 'opaque') {
