@@ -1,5 +1,5 @@
 // Работа без сети: сначала пробуем сеть, при обрыве берём сохранённую копию.
-const CACHE = 'track-v3';
+const CACHE = 'track-v4';
 const FILES = ['./', 'manifest.webmanifest', 'favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
