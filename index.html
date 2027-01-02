@@ -127,7 +127,6 @@ main.fix>.scr{flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:n
 /* covers the hairline that rows leave above a stuck heading */
 .lid{height:4px;margin:11px -16px -15px;position:relative;z-index:3;background:#fff;pointer-events:none}
 #shopBody.scr{padding-top:4px}
-#fdBody>.sec:first-child{margin-top:2px}
 #dBody>.sec>.sh,#shopBody>.sec>.sh{margin:0;padding:7px 2px 8px}
 .sec{margin-top:24px}
 .sh{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
@@ -780,8 +779,7 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .cyfx>*{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.02em}
 #cyG{transition:opacity .2s}
 #cyProg .prog .pf{background:var(--cyg)}
-#cyBody>.sec:first-child{margin-top:8px}
-#cyProg[hidden]+.scr>.sec:first-child{margin-top:0}
+#cyProg+.card{margin-top:20px}
 .cyl{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 8px 0;font-size:12px;color:var(--mute)}
 .cyl span{display:inline-flex;align-items:center;gap:6px}
 .cyl i,.kvd{flex:none;width:10px;height:10px;border-radius:50%}
@@ -815,19 +813,19 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 <main class="wrap fix" id="vFood" hidden>
   <p class="dline" id="fdLine"></p>
   <div class="strip"><div class="days7" id="fd7"></div></div>
-  <div class="sec" style="margin-top:16px"><div class="card kcc" id="fdSum"><div class="kct" id="fdK"></div><div class="prog" id="fdPb" style="--g1:var(--d1);--g2:var(--d2)" role="img"><i class="pf"><b style="--c:var(--nu0)"></b><b style="--c:var(--nu1)"></b><b style="--c:var(--nu2)"></b><b style="--c:#c3c2c8"></b></i><u></u><i class="pr"></i></div><div class="mac3" id="fdM"></div></div></div>
-  <div class="scr" id="fdBody"></div>
+  <div class="scr" id="fdScr">
+  <div class="sec" style="margin-top:4px"><div class="card kcc" id="fdSum"><div class="kct" id="fdK"></div><div class="prog" id="fdPb" style="--g1:var(--d1);--g2:var(--d2)" role="img"><i class="pf"><b style="--c:var(--nu0)"></b><b style="--c:var(--nu1)"></b><b style="--c:var(--nu2)"></b><b style="--c:#c3c2c8"></b></i><u></u><i class="pr"></i></div><div class="mac3" id="fdM"></div></div></div>
+  <div id="fdBody"></div>
+  </div>
 </main>
 
-<main class="wrap fix" id="vCyc" hidden>
+<main class="wrap" id="vCyc" hidden>
   <div class="dprog" id="cyProg" hidden><div class="sh"><span class="lbl" id="cyDn"></span><b id="cyDt"></b></div><div class="prog" id="cyPb" role="img"><i class="pf"></i><u></u><i class="pr"></i></div></div>
-  <div class="scr" id="cyBody">
   <div class="sec card calc" id="cyCard"><div class="calh"><b id="cyM"></b><button id="cyPrev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="cyNext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="cyG"></div>
     <div class="cyl"><span><i class="per"></i>Месячные</span><span><i class="pp"></i>Прогноз месячных</span><span><i class="ov"></i>Овуляция</span><span><i class="fe"></i>Фертильные дни</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.500S3 15.300 3 9a4.800 4.800 0 0 1 9-2.300A4.800 4.800 0 0 1 21 9c0 6.300-9 11.500-9 11.500z"/></svg>Близость</span></div></div>
   <div class="sec cym"><div class="sh"><span class="lbl" id="cyL"></span></div><div class="rows" id="cyD" style="display:grid;gap:8px"></div></div>
   <div class="sec"><div class="sh"><span class="lbl">Твой цикл</span></div><div class="card kvs" id="cyI"></div></div>
   <div id="cyMv"></div>
-  </div>
 </main>
 
 <div id="fdSheet" hidden>
@@ -3716,7 +3714,7 @@ function paintActs(){
 /* swiping works as in every other list */
 function foodDel(li){const id=li.dataset.fd,x=foodsOf(fdD).find(y=>y.id===id);if(!x)return;kcSay(2700);putFoods(fdD,foodsOf(fdD).filter(y=>y.id!==id));leave(li,x.name,render)}
 function foodEdit(id){const x=foodsOf(fdD).find(y=>y.id===id);if(x)openFood(fdD,x)}
-const fdPick=d=>{if(d>today())d=today();const dir=d>fdD?1:d<fdD?-1:0,wk=monday(d)!==monday(fdD);fdD=d;render();$('fdBody').scrollTop=0;if(REDUCE||!dir)return;const k=[{opacity:0,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],o={duration:560,easing:EASE};[$('fdBody'),$('fdSum')].forEach(e=>e.animate(k,o));if(wk)$('fd7').animate(k,o)};
+const fdPick=d=>{if(d>today())d=today();const dir=d>fdD?1:d<fdD?-1:0,wk=monday(d)!==monday(fdD);fdD=d;render();$('fdScr').scrollTop=0;if(REDUCE||!dir)return;const k=[{opacity:0,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],o={duration:560,easing:EASE};[$('fdBody'),$('fdSum')].forEach(e=>e.animate(k,o));if(wk)$('fd7').animate(k,o)};
 $('fd7').onclick=e=>{if(Date.now()-swAt<400)return;const b=e.target.closest('[data-d]');if(b)fdPick(b.dataset.d)};
 hswipe($('fd7'),()=>true,dir=>{const w=monday(addDays(fdD,dir*7));if(w<=today())fdPick(addDays(fdD,dir*7))});
 $('fdBody').onclick=e=>{const b=e.target.closest('[data-fadd]');if(b)openFood(fdD,null,+b.dataset.fadd)};
