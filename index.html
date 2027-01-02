@@ -127,6 +127,7 @@ main.fix>.scr{flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:n
 /* covers the hairline that rows leave above a stuck heading */
 .lid{height:4px;margin:11px -16px -15px;position:relative;z-index:3;background:#fff;pointer-events:none}
 #shopBody.scr{padding-top:4px}
+#fdBody>.sec:first-child{margin-top:2px}
 #dBody>.sec>.sh,#shopBody>.sec>.sh{margin:0;padding:7px 2px 8px}
 .sec{margin-top:24px}
 .sh{display:flex;align-items:center;gap:8px;margin:0 2px 8px}
@@ -179,7 +180,7 @@ main.fix>.scr{flex:1 1 0;min-height:0;overflow:hidden auto;overscroll-behavior:n
 @keyframes shine{to{transform:translateX(110%)}}
 .prog .pr{background:var(--hatch)}
 #fdPb .pf{display:flex;gap:2px;background:none;box-shadow:none}
-#fdPb .pf b{flex:0 1 0;min-width:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 86%,#fff),var(--c));transition:flex-grow 1s var(--ease)}
+#fdPb .pf b{flex:0 1 0;min-width:0;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 86%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:flex-grow 1s var(--ease)}
 #fdPb .pf b.z{display:none}
 .mcd{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:1px}
 .prog u{position:relative;flex:none;width:1.5px;background:var(--mark);margin-top:-5px;transition:opacity .3s}
@@ -778,8 +779,9 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .cyfx{position:absolute;z-index:3;pointer-events:none}
 .cyfx>*{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:600;letter-spacing:.02em}
 #cyG{transition:opacity .2s}
-#cyProg .prog .pf{background:var(--cyg);border-radius:10px;box-shadow:none;-webkit-mask:linear-gradient(270deg,transparent,rgba(0,0,0,.16) 7px,rgba(0,0,0,.5) 18px,rgba(0,0,0,.84) 30px,#000 42px);mask:linear-gradient(270deg,transparent,rgba(0,0,0,.16) 7px,rgba(0,0,0,.5) 18px,rgba(0,0,0,.84) 30px,#000 42px)}
-#cyProg+.card{margin-top:20px}
+#cyProg .prog .pf{background:var(--cyg)}
+#cyBody>.sec:first-child{margin-top:8px}
+#cyProg[hidden]+.scr>.sec:first-child{margin-top:0}
 .cyl{display:flex;flex-wrap:wrap;gap:8px 16px;margin:18px 8px 0;font-size:12px;color:var(--mute)}
 .cyl span{display:inline-flex;align-items:center;gap:6px}
 .cyl i,.kvd{flex:none;width:10px;height:10px;border-radius:50%}
@@ -810,20 +812,22 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .cyr:disabled{opacity:.45;cursor:default}
 #vCyc .kv b small{font-weight:400}
 </style>
-<main class="wrap" id="vFood" hidden>
+<main class="wrap fix" id="vFood" hidden>
   <p class="dline" id="fdLine"></p>
   <div class="strip"><div class="days7" id="fd7"></div></div>
   <div class="sec" style="margin-top:16px"><div class="card kcc" id="fdSum"><div class="kct" id="fdK"></div><div class="prog" id="fdPb" style="--g1:var(--d1);--g2:var(--d2)" role="img"><i class="pf"><b style="--c:var(--nu0)"></b><b style="--c:var(--nu1)"></b><b style="--c:var(--nu2)"></b><b style="--c:#c3c2c8"></b></i><u></u><i class="pr"></i></div><div class="mac3" id="fdM"></div></div></div>
-  <div id="fdBody"></div>
+  <div class="scr" id="fdBody"></div>
 </main>
 
-<main class="wrap" id="vCyc" hidden>
+<main class="wrap fix" id="vCyc" hidden>
   <div class="dprog" id="cyProg" hidden><div class="sh"><span class="lbl" id="cyDn"></span><b id="cyDt"></b></div><div class="prog" id="cyPb" role="img"><i class="pf"></i><u></u><i class="pr"></i></div></div>
+  <div class="scr" id="cyBody">
   <div class="sec card calc" id="cyCard"><div class="calh"><b id="cyM"></b><button id="cyPrev" aria-label="Предыдущий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="cyNext" aria-label="Следующий месяц"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div><div id="cyG"></div>
     <div class="cyl"><span><i class="per"></i>Месячные</span><span><i class="pp"></i>Прогноз месячных</span><span><i class="ov"></i>Овуляция</span><span><i class="fe"></i>Фертильные дни</span><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.500S3 15.300 3 9a4.800 4.800 0 0 1 9-2.300A4.800 4.800 0 0 1 21 9c0 6.300-9 11.500-9 11.500z"/></svg>Близость</span></div></div>
   <div class="sec cym"><div class="sh"><span class="lbl" id="cyL"></span></div><div class="rows" id="cyD" style="display:grid;gap:8px"></div></div>
   <div class="sec"><div class="sh"><span class="lbl">Твой цикл</span></div><div class="card kvs" id="cyI"></div></div>
   <div id="cyMv"></div>
+  </div>
 </main>
 
 <div id="fdSheet" hidden>
@@ -864,7 +868,7 @@ input::placeholder,textarea::placeholder{color:var(--mute);opacity:1}
 .wts .gl{stroke:var(--line);stroke-width:1;fill:none}
 .wts .gs{stroke:color-mix(in srgb,var(--mark) 45%,#fff);stroke-width:1;fill:none}
 .wts .wl{fill:none;stroke:color-mix(in srgb,var(--mark) 60%,#fff);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wts .a1{stop-color:var(--mark);stop-opacity:.1}.wts .a2{stop-color:var(--mark);stop-opacity:0}
+.wts .a1{stop-color:var(--mark);stop-opacity:.045}.wts .a2{stop-color:var(--mark);stop-opacity:0}
 .wts circle{fill:var(--mark);stroke:var(--card);stroke-width:2}
 .wtc .wtr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:16px}
 .wtc .wtr button{background-color:#fff;padding:0}
@@ -3683,7 +3687,7 @@ function renderFood(){
   morph$('fdK',`<b>${r0(t.k).toLocaleString('ru-RU')}</b><span>${n.k?'из '+n.k.toLocaleString('ru-RU')+' ккал':'ккал'}</span><button type="button" data-nm>Норма</button>`);
   $('fdPb').hidden=!n.k;if(n.k)setProg('fdPb',Math.min(t.k,n.k),n.k);
   /* the parts are the calories of protein, fat and carbs; what was written down as bare calories stays grey */
-  const K3=[t.p*4,t.f*9,t.c*4].map(v=>Math.max(0,v||0)),kr=t.k-K3[0]-K3[1]-K3[2];K3.push(kr>t.k*.12?kr:0);[...$('fdPb').children[0].children].forEach((b,i)=>{b.classList.toggle('z',!K3[i]);b.style.flexGrow=K3[i]?(K3[i]/(t.k||1)*100).toFixed(2):0});
+  const K3=[t.p*4,t.f*9,t.c*4].map(v=>Math.max(0,v||0)),kr=t.k-K3[0]-K3[1]-K3[2];K3.push(kr>t.k*.12?kr:0);if(n.k)K3.forEach((v,i)=>{if(v/Math.max(n.k,t.k)<.014)K3[i]=0});[...$('fdPb').children[0].children].forEach((b,i)=>{b.classList.toggle('z',!K3[i]);b.style.flexGrow=K3[i]?(K3[i]/(t.k||1)*100).toFixed(2):0});
   morph$('fdM',[['Белки','p'],['Жиры','f'],['Углеводы','c']].map(([l,k],i)=>`<span><span class="mcl"><i class="mcd" style="--c:var(--nu${i})"></i>${l}</span><span class="mcv"><b>${r0(t[k])}</b><em>${n[k]?'/ '+n[k]+' г':'г'}</em></span></span>`).join(''));
   /* every meal is always in its place, with its own way to add */
   const by=m=>fs.filter(e=>m===null?![0,1,2,3].includes(e.m):e.m===m),sec=(m,l)=>{const k=FK.sumK(l);return `<section class="sec" data-id="ml${m}"><div class="sh"><span class="lbl"><b>${m===null?'Без приёма':FK.MEALS[m]}</b>${k.n?' · '+kcal(k.k):''}</span>${m===null?'':`<button type="button" data-fadd="${m}">Добавить</button>`}</div>${l.length?`<ul class="rows">${l.map(foodRow).join('')}</ul>`:''}</section>`};
@@ -3712,7 +3716,7 @@ function paintActs(){
 /* swiping works as in every other list */
 function foodDel(li){const id=li.dataset.fd,x=foodsOf(fdD).find(y=>y.id===id);if(!x)return;kcSay(2700);putFoods(fdD,foodsOf(fdD).filter(y=>y.id!==id));leave(li,x.name,render)}
 function foodEdit(id){const x=foodsOf(fdD).find(y=>y.id===id);if(x)openFood(fdD,x)}
-const fdPick=d=>{if(d>today())d=today();const dir=d>fdD?1:d<fdD?-1:0,wk=monday(d)!==monday(fdD);fdD=d;render();if(REDUCE||!dir)return;const k=[{opacity:0,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],o={duration:560,easing:EASE};[$('fdBody'),$('fdSum')].forEach(e=>e.animate(k,o));if(wk)$('fd7').animate(k,o)};
+const fdPick=d=>{if(d>today())d=today();const dir=d>fdD?1:d<fdD?-1:0,wk=monday(d)!==monday(fdD);fdD=d;render();$('fdBody').scrollTop=0;if(REDUCE||!dir)return;const k=[{opacity:0,transform:`translateX(${dir*18}px)`},{opacity:1,transform:'none'}],o={duration:560,easing:EASE};[$('fdBody'),$('fdSum')].forEach(e=>e.animate(k,o));if(wk)$('fd7').animate(k,o)};
 $('fd7').onclick=e=>{if(Date.now()-swAt<400)return;const b=e.target.closest('[data-d]');if(b)fdPick(b.dataset.d)};
 hswipe($('fd7'),()=>true,dir=>{const w=monday(addDays(fdD,dir*7));if(w<=today())fdPick(addDays(fdD,dir*7))});
 $('fdBody').onclick=e=>{const b=e.target.closest('[data-fadd]');if(b)openFood(fdD,null,+b.dataset.fadd)};
@@ -3942,7 +3946,7 @@ function wChart(L,W){
   let g='';for(let v=lo;v<=hi+1e-6;v+=st){g+=`<path class="gl" d="M${l} ${y(v)}H${W}"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${comma(Math.round(v*10)/10)}</text>`}
   const sx=Math.max(1,Math.ceil(n/4));for(let k=n;k>=0;k-=sx){const d=addDays(d0,k),q=x(d);if(k<n&&k<sx*.6&&q<l+16)break;g+=`<text x="${k===n&&n>8?W:q}" y="${H+22}" text-anchor="${k===n&&n>8?'end':'middle'}">${n<=8?pd(d).getDate():short(d)}</text>`}
   const line=P.map((p,i)=>(i?'L':'M')+p.join(' ')).join(''),dot=L.length<=45,s=L.findIndex(o=>o.d===wtSel);
-  return `<svg class="wts" viewBox="0 0 ${W} ${H+28}" width="${W}" height="${H+28}" role="img" aria-label="${esc('Вес по дням: '+L.map(o=>short(o.d)+' '+kgT(o.w)).join(', '))}"><defs><linearGradient id="wta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a1"/><stop offset="1" class="a2"/></linearGradient></defs>${g}${P.length>1?`<path d="${line}L${last[0]} ${H}L${P[0][0]} ${H}Z" fill="url(#wta)"/><path class="wl" d="${line}"/>`:''}${s>=0?`<path class="gs" d="M${P[s][0]} ${t}V${H}"/>`:''}${P.map((p,i)=>i===P.length-1||i===s||dot?`<circle cx="${p[0]}" cy="${p[1]}" r="${(L.length>16?3.5:5)+(i===s?1.5:0)}"/>`:'').join('')}</svg>`;
+  return `<svg class="wts" viewBox="0 0 ${W} ${H+28}" width="${W}" height="${H+28}" role="img" aria-label="${esc('Вес по дням: '+L.map(o=>short(o.d)+' '+kgT(o.w)).join(', '))}"><defs><linearGradient id="wta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="a1"/><stop offset="1" class="a2"/></linearGradient></defs>${g}${P.length>1?`<path d="${line}L${last[0]} ${H}L${P[0][0]} ${H}Z" fill="url(#wta)"/><path class="wl" d="${line}"/>`:''}${s>=0?`<path class="gs" d="M${P[s][0]} ${t}V${H}"/>`:''}${P.map((p,i)=>i===P.length-1||i===s||dot?`<circle cx="${p[0]}" cy="${p[1]}" r="${(L.length>16?2.25:3.5)+(i===s?1.5:0)}"${L.length>16&&i!==s?' style="stroke:none"':''}/>`:'').join('')}</svg>`;
 }
 const wShown=()=>{const A=weights(),from=addDays(today(),-wtR);const L=wtR?A.filter(o=>o.d>=from):A;return L.length?L:A.slice(-1)};
 function renderWeight(){
